@@ -39,3 +39,6 @@ class Cart:
                 self.items.remove(item)
                 return
         print("Товар не найден")
+
+    def clear_cart(self):
+        self.items.clear()

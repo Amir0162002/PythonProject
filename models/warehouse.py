@@ -35,8 +35,16 @@ class Warehouse:
         for item in self.items:
             product = item["product"]
             quantity = item["quantity"]
-
             print(f"Товар: {product.name}")
             print(f"Цена: {product.price} руб.")
             print(f"Количество: {quantity}")
             print("-" * 25)
+    def return_product(self, product_id, quantity):
+        if quantity <= 0:
+            print("Некорректное количество")
+            return False
+        for item in self.items:
+            if item["product"].product_id == product_id:
+                item["quantity"] += quantity
+                return True
+        return False
